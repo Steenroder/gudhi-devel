@@ -274,7 +274,7 @@ class SimplexTree(t._Simplex_tree_python_interface):
         :type k: int
         :param absolute: if ``False`` (default), return bars in the
             **relative cohomology convention** of Lupo, Medina-Mardones,
-            Tauzin (2022) §2.4 — see ``:returns:`` for the on-the-wire
+            Tauzin (2022) §2.5 — see ``:returns:`` for the on-the-wire
             format.  If ``True``, return bars in the **absolute cohomology
             convention**: finite bars at relative dimension ``d`` shift
             down to absolute dimension ``d - 1``; essentials stay where
@@ -308,7 +308,7 @@ class SimplexTree(t._Simplex_tree_python_interface):
               ``(birth, death)`` with ``birth < death``, as elsewhere in
               GUDHI: slot 0 is the lower and slot 1 the upper endpoint of
               the relative-cohomology bar ``[a_p, a_{q+1})`` of Lupo,
-              Medina-Mardones, Tauzin (2022) §2.4.
+              Medina-Mardones, Tauzin (2022) §2.5.
             * ``infinites[d]`` has shape ``(n_bars,)``; entries are the
               single finite endpoint ``a`` of each essential bar.  The
               relative-cohomology interval is ``[-inf, a)``; read in

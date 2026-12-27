@@ -84,7 +84,7 @@ barcode as a pair ``(finites_per_dim, infinites_per_dim)``:
 * ``finites[d]`` is a numpy array of shape ``(n_bars, 2)`` whose rows are
   ``(birth, death)`` with ``birth < death``, as elsewhere in GUDHI: slot 0
   is the lower and slot 1 the upper endpoint of the relative-cohomology bar
-  ``[a_p, a_{q+1})`` of Lupo, Medina-Mardones, Tauzin (2022) §2.4.
+  ``[a_p, a_{q+1})`` of Lupo, Medina-Mardones, Tauzin (2022) §2.5.
 
 * ``infinites[d]`` is a numpy array of shape ``(n_bars,)`` listing the
   single finite endpoint ``a`` of each essential bar.  The
@@ -103,7 +103,7 @@ convention: finite bars at relative dimension ``d`` move down to
 absolute dimension ``d - 1`` and essential bars stay where they are.
 Numerical values do not change.  The conversion is well-defined only
 when the relative ordinary barcode has no essential bars at degrees
-``[1, max_dim]`` (the duality bijection of LMT 2022 §3.3); a
+``[1, max_dim]`` (the duality bijection of LMT 2022 §4.2); a
 ``UserWarning`` is emitted otherwise.
 
 .. note::

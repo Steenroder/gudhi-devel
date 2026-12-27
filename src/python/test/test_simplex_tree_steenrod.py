@@ -284,7 +284,7 @@ def test_cone_cp2_relative_convention():
     5 as a single finite bar storing the endpoints of the half-open
     interval ``[a_p, a_{q+1}) = [254, 329)``.
 
-    Lupo, Medina-Mardones, Tauzin (2022) §2.4: a relative-cohomology bar
+    Lupo, Medina-Mardones, Tauzin (2022) §2.5: a relative-cohomology bar
     [p, q] with 0 <= p <= q <= n-1 is the half-open interval
     [a_p, a_{q+1}); slot 0 holds a_p (the birth value), slot 1 holds
     a_{q+1} (the death value), with birth < death.

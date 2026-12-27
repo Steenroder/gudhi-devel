@@ -38,7 +38,7 @@ namespace Gudhi {
  *          rows are ``(birth, death)`` with ``birth < death`` (GUDHI
  *          labelling: slot 0 lower, slot 1 upper endpoint), encoding the
  *          relative-cohomology bar ``[a_p, a_{q+1})`` of
- *          Lupo, Medina-Mardones, Tauzin (2022) §2.4.
+ *          Lupo, Medina-Mardones, Tauzin (2022) §2.5.
  *        * ``infinites_per_dim`` — ``list`` of numpy arrays of shape ``(n_bars,)``,
  *          the single finite endpoint ``a`` of each essential bar, whose
  *          relative-cohomology interval is ``[-inf, a)``.
@@ -86,7 +86,7 @@ class Steenrod_barcode_interface {
    *
    * The conversion is well-defined only when the relative ordinary barcode
    * has no essential bars at degrees ``[1, max_dim]`` (the duality
-   * condition; see LMT 2022 §3.3).  ``problematic_dims`` lists the
+   * condition; see LMT 2022 §4.2).  ``problematic_dims`` lists the
    * degrees that violate the condition; the Python wrapper turns it into
    * a ``UserWarning``.
    *
