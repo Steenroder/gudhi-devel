@@ -160,6 +160,49 @@ def test_k0_returns_ordinary_in_both():
                               _sort_rows(st_inf[d])), f"infinite dim {d}"
 
 
+def _simplex_tree_from_ordered_simplices(simplices, values=None):
+    """SimplexTree whose filtration is the given list of simplices, with
+    the position in the list as filtration value unless values are given."""
+    st = SimplexTree()
+    for position, simplex in enumerate(simplices):
+        value = float(position) if values is None else values[position]
+        st.insert(list(simplex), filtration=value)
+    return st
+
+
+@pytest.mark.parametrize("absolute", [False, True])
+def test_no_square_of_a_class_of_degree_below_k(absolute):
+    """Sq^2 vanishes on classes of degree 0 and 1. The class of the edge
+    (4, 5) is born after every triangle and that of the vertex 6 after
+    every edge."""
+    filtration = [(0,), (1,), (2,), (3,), (0, 1), (0, 2), (1, 2), (0, 3),
+                  (1, 3), (2, 3), (0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3),
+                  (0, 1, 2, 3), (4,), (5,), (4, 5), (6,)]
+    st = _simplex_tree_from_ordered_simplices(filtration)
+    _, steenrod = st.compute_steenrod_barcodes(k=2, absolute=absolute)
+    st_fin, st_inf = steenrod
+    assert [len(bars) for bars in st_fin] == [0, 0, 0, 0]
+    assert [len(bars) for bars in st_inf] == [0, 0, 0, 0]
+
+
+@pytest.mark.parametrize("absolute", [False, True])
+def test_no_essential_square_when_every_class_is_born_late(absolute):
+    """A tetrahedron at value 0, a vertex at 1, an edge at 2. The bars of
+    degree 1 inside the tetrahedron have length zero and are dropped, so the
+    only class of degree 1 left is that of the last edge, born after every
+    triangle: Sq^2 of it is zero."""
+    tetrahedron = [(0,), (1,), (2,), (3,), (0, 1), (0, 2), (0, 3), (1, 2),
+                   (1, 3), (2, 3), (0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3),
+                   (0, 1, 2, 3)]
+    filtration = tetrahedron + [(4,), (3, 4)]
+    values = [0.0] * len(tetrahedron) + [1.0, 2.0]
+    st = _simplex_tree_from_ordered_simplices(filtration, values)
+    _, steenrod = st.compute_steenrod_barcodes(k=2, absolute=absolute)
+    st_fin, st_inf = steenrod
+    assert [len(bars) for bars in st_fin] == [0, 0, 0, 0]
+    assert [len(bars) for bars in st_inf] == [0, 0, 0, 0]
+
+
 def test_max_dim_truncates_output_not_input():
     """max_dim must truncate the *output*, not the input filtration.
 
